@@ -1,11 +1,13 @@
 """Evaluate the offline FAISS baseline on ten curated labeled questions."""
+import argparse
+import json
 from pathlib import Path
 import sys
 
 # Support direct execution from the repository root.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.retrieval import HashEmbedder, Retriever, load_passages
+from app.evaluation import summarize_rankings
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = [
@@ -23,17 +25,26 @@ CASES = [
 
 
 def main():
+    from app.retrieval import HashEmbedder, Retriever, load_passages
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--json", action="store_true", help="Emit machine-readable evaluation")
+    args = parser.parse_args()
     retriever = Retriever(load_passages(ROOT / "knowledge" / "security_guides.json"), HashEmbedder(), 0.18)
-    top1 = top3 = 0
+    rankings = []
     for question, target in CASES:
         ids = [m.passage.id for m in retriever.search(question, 3)]
-        top1 += bool(ids and ids[0] == target)
-        top3 += target in ids
-        print(f"{target:18} expected | {', '.join(ids) or 'abstained'}")
-    n = len(CASES)
-    print(f"Demo evaluation: top-1={top1}/{n} ({top1/n:.0%}); hit@3={top3}/{n} ({top3/n:.0%})")
-    # Tiny curated questions only; not an independent benchmark.
-    if top3 < 9:
+        rankings.append((target, ids))
+        if not args.json:
+            print(f"{target:18} expected | {', '.join(ids) or 'abstained'}")
+    report = summarize_rankings(rankings)
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        n = report["queries"]
+        print(f"Top-1={report['top1_hits']}/{n}; hit@3={report['top3_hits']}/{n}; "
+              f"MRR={report['mean_reciprocal_rank']:.3f}; abstentions={report['abstentions']}")
+    if report["top3_hits"] < 9:
         raise SystemExit("Retrieval regression: fewer than 9 of 10 targets in top 3")
 
 
