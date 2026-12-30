@@ -163,3 +163,13 @@ The default server binds to the loopback interface. Do not expose this prototype
 - [Ollama embedding API](https://docs.ollama.com/api/embed)
 - [Ollama chat API](https://docs.ollama.com/api/chat)
 - [FastAPI documentation](https://fastapi.tiangolo.com/)
+
+### Export retrieval metrics
+
+Run `python scripts/evaluate_retrieval.py --json` for a machine-readable report
+containing top-1 hits, hit@3, mean reciprocal rank (MRR), and abstentions.
+MRR assigns a score of one divided by the target's rank, or zero if the
+target was not found. These metrics evaluate only retrieval on the tiny
+curated query set, not generated answer quality. The script returns a
+nonzero exit code if fewer than nine queries retrieve the expected
+reference in the top three.
