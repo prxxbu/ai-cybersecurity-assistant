@@ -1,0 +1,27 @@
+{
+  "health": {
+    "status": "ok",
+    "mode": "demo",
+    "embedding_model": "hashed-lexical",
+    "indexed_passages": 10
+  },
+  "example_request": {
+    "question": "How can I prevent SQL injection?",
+    "top_k": 3
+  },
+  "example_response": {
+    "answer": "SQL injection occurs when untrusted input changes the meaning of a database query. Keep data separate from query syntax using parameterized queries or prepared statements. Do not construct SQL queries by concatenating user input. Use allowlists when a query element cannot be parameterized, such as a fixed set of permitted sort columns. Give database accounts only the permissions required by their application and test fixes in an authorized environment.",
+    "mode": "demo",
+    "citations": [
+      {
+        "id": "sql-injection",
+        "title": "SQL injection prevention",
+        "source": "OWASP SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+        "excerpt": "SQL injection occurs when untrusted input changes the meaning of a database query. Keep data separate from query syntax using parameterized queries or prepared statements. Do not construct SQL queries by concatenating user input. Use allowlists when a query element cannot be parameterized, such as a fixed set of permitted sort columns. Give database accounts only the permissions required by their application and test fixes in an authorized environment.",
+        "score": 0.452
+      }
+    ],
+    "note": "Retrieval-only mode: this answer is an excerpt, not LLM-generated."
+  }
+}

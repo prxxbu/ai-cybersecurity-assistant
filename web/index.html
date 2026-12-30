@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Cybersecurity Knowledge Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="Cybersecurity Knowledge Assistant home">
+      <span class="brand-icon" aria-hidden="true">◈</span>
+      <span>Cybersecurity Assistant</span>
+    </a>
+    <div class="header-right"><span id="status" role="status">Connecting…</span><a href="/docs">API docs ↗</a></div>
+  </header>
+  <main>
+    <aside>
+      <p class="section-label">Knowledge base</p>
+      <h2>Ask a security question</h2>
+      <p class="muted">Search curated guidance grounded in OWASP and CISA references.</p>
+      <div class="prompts">
+        <button type="button" data-prompt="How can I prevent SQL injection?">SQL injection prevention <span>↗</span></button>
+        <button type="button" data-prompt="How can I recognize a phishing email?">Phishing awareness <span>↗</span></button>
+        <button type="button" data-prompt="What should I do if ransomware is suspected?">Ransomware response <span>↗</span></button>
+        <button type="button" data-prompt="How should I store passwords securely?">Password storage <span>↗</span></button>
+        <button type="button" data-prompt="How do I protect exposed API keys?">Secrets management <span>↗</span></button>
+      </div>
+      <div class="aside-footer"><span class="dot"></span><span id="index-info">Loading knowledge base</span></div>
+    </aside>
+    <section class="chat-panel" aria-label="Chat">
+      <div class="chat-head"><div><h1>Security guidance</h1><p class="muted">Source-grounded answers for defensive security.</p></div><button class="subtle-button" id="clear" type="button">Clear chat</button></div>
+      <div id="conversation" class="conversation" role="log" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon" aria-hidden="true">◈</div>
+          <h2>What would you like to protect?</h2>
+          <p>Ask about secure coding, account protection, incident response or common security risks.</p>
+        </div>
+      </div>
+      <form id="chat-form">
+        <label class="sr-only" for="question">Your security question</label>
+        <div class="composer"><textarea id="question" name="question" rows="2" maxlength="1200" required placeholder="e.g. How can I protect API keys?"></textarea><button id="send" type="submit" aria-label="Send question">Send <span aria-hidden="true">↑</span></button></div>
+        <p class="notice">Questions are independent. Do not enter passwords, access tokens or confidential incident details.</p>
+      </form>
+    </section>
+    <section class="sources-panel" aria-label="Answer sources">
+      <p class="section-label">References</p>
+      <h2>Retrieved sources</h2>
+      <div id="sources" aria-live="polite"><p class="muted">Sources will appear after an answer.</p></div>
+      <div class="source-footer">For education and authorized defensive work. Verify production decisions with your security team.</div>
+    </section>
+  </main>
+</body>
+</html>
